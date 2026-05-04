@@ -1,4 +1,18 @@
 GIT
+  remote: https://github.com/maglevhq/maglev-core.git
+  revision: 86d0d27b4c32c20d077134010b0c7b05e04b292a
+  branch: master
+  specs:
+    maglevcms (3.0.1)
+      class_variants (~> 1.1)
+      importmap-rails (>= 2, < 3)
+      maglev-injectable (~> 2.1.1)
+      pagy (>= 6, < 10)
+      rails (>= 7.2, < 9)
+      turbo-rails (>= 2, < 3)
+      view_component (~> 4.1.1)
+
+GIT
   remote: https://github.com/nocoffeehq/uikit.git
   revision: 1c20876ceaac1b41664d9112b516f0e196bd41df
   branch: main
@@ -173,14 +187,6 @@ GEM
       crass (~> 1.0.2)
       nokogiri (>= 1.12.0)
     maglev-injectable (2.1.1)
-    maglevcms (3.0.1)
-      class_variants (~> 1.1)
-      importmap-rails (>= 2, < 3)
-      maglev-injectable (~> 2.1.1)
-      pagy (>= 6, < 10)
-      rails (>= 7.2, < 9)
-      turbo-rails (>= 2, < 3)
-      view_component (~> 4.1.1)
     mail (2.9.0)
       logger
       mini_mime (>= 0.1.1)
@@ -390,7 +396,7 @@ DEPENDENCIES
   image_processing (~> 1.2)
   importmap-rails
   jbuilder
-  maglevcms (~> 3.0.1)
+  maglevcms!
   maglevcms-saas-plugin (~> 0.1.0)!
   ncuikit!
   nocoffee-kamal
