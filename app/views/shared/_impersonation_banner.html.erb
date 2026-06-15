@@ -1,0 +1,12 @@
+<% if impersonating? %>
+  <div class="flex items-center justify-center gap-x-6 bg-amber-500 px-6 py-2.5 sm:px-3.5">
+    <p class="text-sm leading-6 text-white">
+      <i class="ri-user-follow-line"></i>
+      <strong class="font-semibold">Impersonating <%= current_user.email %></strong>
+      <svg viewBox="0 0 2 2" class="mx-2 inline h-0.5 w-0.5 fill-current" aria-hidden="true"><circle cx="1" cy="1" r="1" /></svg>
+      Signed in as <span class="font-medium"><%= impersonator.email %></span>
+    </p>
+    <%= button_to 'Stop impersonating', impersonation_path, method: :delete,
+          class: 'ml-4 rounded-md bg-white px-3 py-1 text-sm font-semibold text-amber-600 shadow-sm hover:bg-amber-50' %>
+  </div>
+<% end %>

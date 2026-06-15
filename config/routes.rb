@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   # Sign in / Sign up
-  resources :users, only: [:new, :create]
+  resources :users, only: [:new, :create, :index]
+  resource :impersonation, only: [:create, :destroy]
   resource :session, controller: 'session', only: [:new, :create, :destroy]
   
   # Resources

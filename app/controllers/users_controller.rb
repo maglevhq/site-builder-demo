@@ -1,10 +1,18 @@
 class UsersController < ApplicationController
-  layout 'authentication'
+  before_action :verify_user_authorization, only: [:index]
+  before_action :verify_impersonator_authorization, only: [:index]
+
+  layout :resolve_layout
+
+  # GET /users (admin only)
+  def index
+    @pagy, @users = pagy(User.where.not(id: current_user.id).order(:email))
+  end
 
   # GET /users/new
   def new
     redirect_to sites_path if current_user
-    
+
     @user = User.new
   end
 
@@ -25,8 +33,12 @@ class UsersController < ApplicationController
   end
 
   private
-    # Only allow a list of trusted parameters through.
-    def user_params
-      params.require(:user).permit(:email, :password, :password_confirmation)
-    end
+
+  def resolve_layout
+    action_name == 'index' ? 'application' : 'authentication'
+  end
+
+  def user_params
+    params.require(:user).permit(:email, :password, :password_confirmation)
+  end
 end

@@ -14,6 +14,15 @@
     <%= link_to 'Edit profile', edit_current_user_path, class: c.menu_item_css %>
   <% end %>
 
+  <% if impersonator? %>
+    <% c.menu_separator %>
+    <% c.menu_item do %>
+      <%= link_to users_path, class: c.menu_item_css do %>
+        <i class="ri-user-follow-line mr-1"></i> Impersonate a user
+      <% end %>
+    <% end %>
+  <% end %>
+
   <% c.menu_separator %>
 
   <% c.menu_item do %>
