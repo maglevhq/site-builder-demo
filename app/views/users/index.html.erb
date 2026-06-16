@@ -4,24 +4,24 @@
     <%= render_ncuikit_button :secondary_link, label: 'Back to my sites', url: sites_path, icon: 'ri-arrow-left-line' %>
   <% end %>
 
-  <% if @users.empty? %>
-    <%= render_ncuikit :empty_state, title: 'No other users', subtitle: 'There are no other users to impersonate.', icon: 'ri-user-line' %>
-  <% else %>
-    <%= render_ncuikit_list :table_list do |list| %>
-      <% @users.each do |user| %>
-        <% list.with_row do %>
-          <div class="flex items-center justify-between gap-x-4 py-1">
-            <div class="flex items-center gap-x-3 min-w-0">
-              <%= render_ncuikit :avatar, url: user.avatar, full_name: nil, size: 'sm' %>
-              <span class="truncate text-sm font-medium text-gray-900"><%= user.email %></span>
-            </div>
-            <%= button_to impersonation_path(user_id: user.id),
-                  method: :post,
-                  class: 'inline-flex items-center gap-x-1.5 rounded-md bg-amber-500 px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-amber-400',
-                  data: { turbo_confirm: "Impersonate #{user.email}?" } do %>
-              <i class="ri-user-follow-line"></i> Impersonate
-            <% end %>
-          </div>
+  <%= render_ncuikit_list :data_list do |list| %>
+    <% if @users.empty? %>
+      <% list.with_empty do %>
+        <%= render_ncuikit :empty_state, title: 'No other users', subtitle: 'There are no other users to impersonate.', icon: 'ri-user-line' %>
+      <% end %>
+    <% end %>
+
+    <% @users.each do |user| %>
+      <% list.with_list_item do %>
+        <div class="flex items-center gap-x-3 min-w-0">
+          <%= render_ncuikit :avatar, url: user.avatar, full_name: nil, size: 'sm' %>
+          <span class="truncate text-sm font-medium text-gray-900"><%= user.email %></span>
+        </div>
+        <%= button_to impersonation_path(user_id: user.id),
+              method: :post,
+              class: 'inline-flex items-center gap-x-1.5 rounded-md bg-amber-500 px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-amber-400',
+              data: { turbo_confirm: "Impersonate #{user.email}?" } do %>
+          <i class="ri-user-follow-line"></i> Impersonate
         <% end %>
       <% end %>
     <% end %>
