@@ -22,6 +22,7 @@ class SessionController < ApplicationController
 
   def destroy
     session[:user_id] = nil
+    session.delete(:impersonated_user_id)
     redirect_to new_session_path
   end
 

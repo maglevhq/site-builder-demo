@@ -6,7 +6,9 @@ class UsersController < ApplicationController
 
   # GET /users (admin only)
   def index
-    @pagy, @users = pagy(User.where.not(id: current_user.id).order(:email))
+    scope = User.where.not(id: current_user.id).order(:email)
+    scope = scope.where('email ILIKE ?', "%#{params[:q]}%") if params[:q].present?
+    @pagy, @users = pagy(scope)
   end
 
   # GET /users/new
