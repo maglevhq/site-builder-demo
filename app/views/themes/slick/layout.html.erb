@@ -11,14 +11,12 @@
 
   <%= render_maglev_alternate_links %>
 
-  <%= javascript_importmap_tags 'themes/slick/application' %>
-
   <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
   <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
 
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
 
-  <%= maglev_live_preview_client_javascript_tag %>
+  <%= maglev_javascript_importmap_tags 'themes/slick/application' %>
 
   <style id="maglev-style">
     :root {

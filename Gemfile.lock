@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/maglevhq/maglev-core.git
-  revision: 26a860feb5b9b0fd4df1f747ef846cb4b541d55d
+  revision: b01d0694c3df267e0ebfeb7bbdcffb5867c0e792
   branch: master
   specs:
     maglevcms (3.0.1)
