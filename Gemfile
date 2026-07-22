@@ -86,7 +86,7 @@ end
 
 # 🚨 PRODUCTION
 # gem 'maglevcms', '~> 3.0.1'
-gem 'maglevcms', github: 'maglevhq/maglev-core', branch: 'master'
+gem 'maglevcms', github: 'maglevhq/maglev-core', branch: 'main'
 # gem 'maglevcms-saas-plugin', github: 'maglevhq/maglev-saas-plugin', branch: 'main'
 gem 'ncuikit', github: 'nocoffeehq/uikit', branch: 'main'
 
