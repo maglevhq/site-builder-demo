@@ -26,7 +26,7 @@ GIT
 GEM
   remote: https://packages.nocoffee.fr/private/
   specs:
-    maglevcms-saas-plugin (0.1.0)
+    maglevcms-saas-plugin (0.1.1)
       haikunator (= 1.1.0)
       liquid (~> 5.4)
 
@@ -398,7 +398,7 @@ DEPENDENCIES
   importmap-rails
   jbuilder
   maglevcms!
-  maglevcms-saas-plugin (~> 0.1.0)!
+  maglevcms-saas-plugin (~> 0.1.1)!
   ncuikit!
   nocoffee-kamal
   pagy (~> 9.0, >= 9.0.9)

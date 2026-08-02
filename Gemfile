@@ -95,7 +95,7 @@ gem 'ncuikit', github: 'nocoffeehq/uikit', branch: 'main'
 
 source 'https://packages.nocoffee.fr/private' do
   # MaglevCMS SaaS plugin: multi-site, multi-theme
-  gem 'maglevcms-saas-plugin', '~> 0.1.0'
+  gem 'maglevcms-saas-plugin', '~> 0.1.1'
 
   # NoCoffee UIKit to build sleek and consistent UI
   # gem 'ncuikit', '~> 0.3.2'
