@@ -3,6 +3,11 @@
 
 api_key: "<%= ENV['HONEYBADGER_API_KEY'] %>"
 
+# EU data residency (eu-central-1). https://docs.honeybadger.io/resources/data-residency/
+connection:
+  host: "eu-api.honeybadger.io"
+  ui_host: "eu-app.honeybadger.io"
+
 # The environment your app is running in.
 env: "<%= Rails.env %>"
 

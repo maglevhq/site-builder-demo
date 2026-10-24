@@ -4,7 +4,8 @@
 <script type="text/javascript">
   Honeybadger.configure({
     apiKey: "<%= ENV['HONEYBADGER_API_KEY'] %>",
-    environment: "<%= Rails.env %>"
+    environment: "<%= Rails.env %>",
+    endpoint: "https://eu-api.honeybadger.io"
   });
   window.maglevEditorConfig = { jsLogsEnabled: true }
 </script>
