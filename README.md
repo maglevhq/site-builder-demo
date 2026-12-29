@@ -36,8 +36,8 @@ bundle exec rails db:migrate
 
 ### Kamal
 
-We use a custom build of Kamal / [Kamal-proxy](https://github.com/basecamp/kamal-proxy/pull/63) so we can provision dynamic TLS certificates. We hope this pull request will be merged soon.
-In the meantime, contact us for other options.
+We use the official [Kamal-proxy](https://github.com/basecamp/kamal-proxy#on-demand-tls) with a custom build of Kamal so we can provision dynamic TLS certificates.
+Contact us if you want to use it.
 
 As an example, this is the only command we run to deploy a new version of the demo platform in production:
 
