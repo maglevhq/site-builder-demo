@@ -15,7 +15,6 @@ servers:
 # Note: If using Cloudflare, set encryption mode in SSL/TLS setting to "Full" to enable CF-to-app encryption.
 proxy:
   ssl: true
-  host: "*"
   tls_on_demand_url: "/check_domain"
   ssl_redirect: true
   app_port: 3000
@@ -24,8 +23,7 @@ proxy:
     interval: 3
     timeout: 60
   run:
-    repository: nocoffeehq/kamal-proxy
-    version: v0.9.2.4
+    version: v0.10.5
 
 # Credentials for your image host.
 registry:
